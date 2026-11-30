@@ -4,6 +4,13 @@ export const userController = {
         console.log("eljut contr")
         const message = await userService.response();
         return res.json(message);
+    },
+    async response(req, res) {
+        const name = req.body.name;
+        const result = await userService.response(name);
+        return res.json(result);
+    },
+    async users() {
+        const result = await userService.getAllUsers();
     }
 }
-

@@ -1,8 +1,22 @@
+import { userRepository } from "../Repositories/user-repositories.js";
 export const userService = {
     async response() {
         console.log("eljut serv")
-        const valami = { message: "Jo" }
+        const valami = userController.getUserById(1)
         return (valami)
-    }
 
+    },
+    async response(name) {
+        const users = userRepository.getUsersByName(name);
+        return { users };
+    },
+    async getAllUsers() {
+        const users = await userRepository.getAllUsers();
+        const userreturn = users.map(user => ({
+            id: user.id,
+            name: user.nev
+            // ide írd azokat a mezőket, amiket vissza szeretnél adni
+        }));
+        return userreturn;
+    }
 }
