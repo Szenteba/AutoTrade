@@ -1,4 +1,10 @@
 import { DatabaseSync } from "node:sqlite";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const dbPath = path.join(__dirname, "../database.sqlite");
+
 
 export const userRepository = {
     getUserById(id) {
@@ -14,9 +20,11 @@ export const userRepository = {
         return users;
     },
     getAllUsers() {
-        const db = new DatabaseSync('../database.sqlite');
+        console.log("eljut repo");
+        const db = new DatabaseSync(dbPath);
         const users = db.prepare('SELECT * FROM felhasznalo').all();
         db.close();
+        console.log("vissza repo");
         return users;
     }
 }

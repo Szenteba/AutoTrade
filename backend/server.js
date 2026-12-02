@@ -11,8 +11,8 @@ app.use(cors({
 app.use(express.json());
 
 
-app.post('/api/response', userController.response)
+app.get('/api/response', userController.users);
 
 
 
-app.listen(3000, () => { console.log('A szerver fut') });
+app.listen(4000, () => { console.log('A szerver fut') });
